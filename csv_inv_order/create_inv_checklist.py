@@ -21,7 +21,7 @@ def create_inv_checklist(step, app):
         if Inv_checklist:
             Inv_checklist.clear()
             app.set_changed()
-            return step.mark_run(app)
+        return step.mark_run(app)           # already empty is still a successful run
     else:
         return load_inv_checklist(step, app, cur_month)
 

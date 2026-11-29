@@ -142,7 +142,7 @@ class Products(Row):
     columns = (
         Column("item", required=True, min_width=13, selection_fn=get_items_keys),
         Column("supplier", required=True),
-        Column("supplier_id", "id", parse=int, default=1, can_edit=True),
+        Column("supplier_id", "id", parse=int, default=1),   # a key: editable only on Create
         Name_column("name", required=True, min_width=26, edit_width=200),
         Column("item_num"),
         Column("location"),
