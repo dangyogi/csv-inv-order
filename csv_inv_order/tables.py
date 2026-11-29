@@ -35,14 +35,7 @@ class Months(Table_unique):
     def last_month(self):
         r'''Returns the row for the last month in the table.
         '''
-        year, month = 0, 0
-        for yr, mth in self.keys():
-            if yr > year:
-                year = yr
-                month = mth
-            elif yr == year and mth > month:
-                month = mth
-        return self[year, month]
+        return self[max(self.keys())]
 
     def attr_by_month(self, month, attr):
         r'''Generates all non-None attr values with this month.

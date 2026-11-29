@@ -6,7 +6,7 @@ r'''Inserts code="estimate" rows into Inventory table.
 from operator import attrgetter
 import logging
 
-from .actions import reset
+from csv_app.action import reset
 from .database import *
 
 
