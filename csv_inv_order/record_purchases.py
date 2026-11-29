@@ -8,6 +8,7 @@ r'''
 from operator import attrgetter
 import logging
 
+from csv_app.action import ActionFailed
 from .database import *
 
 
@@ -20,8 +21,8 @@ def record_purchases(step, app):
     earliest = date(prev_yr, prev_mth, 15)
     latest = cur_month.breakfast_date
     if not app.testing:
-        assert today >= earliest, \
-               f"record_purchases: {today=:{Date_format}} < {earliest=:{Date_format}}"
+        if today < earliest:
+            raise ActionFailed(f"record_purchases: {today=:{Date_format}} < {earliest=:{Date_format}}")
 
     def date_is(purchase_date):        # a date (convert_fn parses the typed string)
         if not app.testing and not (earliest <= purchase_date <= latest):

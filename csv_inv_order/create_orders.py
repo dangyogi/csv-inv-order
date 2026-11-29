@@ -39,20 +39,25 @@ def create_month_stats(cur_month):
                 f"{num_tables1=}, {num_tables2=}, {table_size=}, "
                 f"consumed_fudge={cur_month.consumed_fudge}")
 
+    required = dict(avg_served1=avg_served1, meals_planned1=meals_planned1, num_tables1=num_tables1,
+                    consumed_fudge=cur_month.consumed_fudge)
+    missing = [name for name, value in required.items() if value is None]
+    if missing:
+        # no history for this month (or consumed_fudge unset) -> Row.__init__ would reject the None's
+        raise ActionFailed(f"create_month_stats({cur_month.month_str}): can't compute {', '.join(missing)} "
+                           f"(no Months history for month {cur_month.month}?)")
+
     if cur_month.month in Month_stats:
         del Month_stats[cur_month.month]
-    if next_month is None:
-        opt = {}
-    else:
-        opt = dict(
-            next_month=next_month,
-            avg_served2=avg_served2,
-            meals_planned2=meals_planned2,
-            num_tables2=num_tables2,
-        )
-    Month_stats.insert(month=cur_month.month, avg_served1=avg_served1, served_fudge=cur_month.served_fudge,
-                       meals_planned1=meals_planned1, num_tables1=num_tables1, table_size=table_size,
-                       consumed_fudge=cur_month.consumed_fudge, **opt)
+    opt = dict(                         # next-month values are optional: omit any that can't be computed
+        next_month=next_month,
+        avg_served2=avg_served2,
+        meals_planned2=meals_planned2,
+        num_tables2=num_tables2,
+    )
+    opt = {name: value for name, value in opt.items() if value is not None}
+    Month_stats.insert(month=cur_month.month, served_fudge=cur_month.served_fudge, table_size=table_size,
+                       **required, **opt)
     return Month_stats[cur_month.month]
 
 def create_order_stats(item, cur_month, verbose=False):

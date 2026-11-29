@@ -17,17 +17,17 @@ def get_counts():
     starting_counts = {}            # {item: total_units}
     for row in Inventory.values():
         if row.code == 'purchased':
-            delta[row.item] -= row.total_units
+            delta[row.item] -= row.checked_total_units()
         elif row.code == 'used':
-            delta[row.item] += row.total_units
+            delta[row.item] += row.checked_total_units()
         elif row.code == 'count':
             if row.item in starting_dates:
                 yield (row.item, starting_dates[row.item], starting_counts[row.item],
-                                 row.date, row.total_units + delta[row.item])
+                                 row.date, row.checked_total_units() + delta[row.item])
             if row.item in delta:
                 del delta[row.item]
             starting_dates[row.item] = row.date
-            starting_counts[row.item] = row.total_units
+            starting_counts[row.item] = row.checked_total_units()
 
 def get_breakfast(date):
     r'''Returns the month with the greatest breakfast_date <= date.

@@ -6,6 +6,7 @@ r'''Loads Inv_checklist into Transactions table.
 from operator import attrgetter
 import logging
 
+from csv_app.action import ActionFailed
 from .database import *
 
 
@@ -23,8 +24,8 @@ def read_inv_command(step, app):
     prev_yr, prev_mth = Months.dec_month(cur_month.year, cur_month.month)
     earliest = date(prev_yr, prev_mth, 15)
     if not app.testing:
-        assert today >= earliest, \
-               f"read_inv_command: {today=:{Date_format}} < {earliest=:{Date_format}}"
+        if today < earliest:
+            raise ActionFailed(f"read_inv_command: {today=:{Date_format}} < {earliest=:{Date_format}}")
 
     def date_is(inventory_date):        # a date (convert_fn parses the typed string)
        #if not app.testing and not (earliest <= inventory_date <= latest):

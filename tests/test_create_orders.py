@@ -208,3 +208,29 @@ def test_create_order_stats(cur_month, item, attr_values):
             assert order_stats[attr] == value
     assert not (order_stats.keys() - (attr for attr, value in attr_values))
 
+
+
+# None-guard regressions (2026-11-16 review): months without history must not crash Row.__init__
+
+@pytest.fixture
+def march():
+    Months.insert(month=3, year=2026, served_fudge=1.1, consumed_fudge=0.5, table_size=8,
+                  staff_at_breakfast=10, tickets_claimed=82)
+    yield Months[2026, 3]
+    del Months[2026, 3]
+    if 3 in Month_stats:
+        del Month_stats[3]
+
+def test_create_month_stats_no_next_month_history(march):
+    ms = create_month_stats(march)               # no Months rows for April -> next-month values omitted
+    assert ms.next_month == 4
+    assert ms.avg_served2 is None
+    assert ms.meals_planned2 is None
+    assert ms.num_tables2 is None
+    assert ms.meals_planned1 == 100
+
+def test_create_month_stats_missing_required(march):
+    from csv_app.action import ActionFailed
+    march.consumed_fudge = None
+    with pytest.raises(ActionFailed, match="consumed_fudge"):
+        create_month_stats(march)

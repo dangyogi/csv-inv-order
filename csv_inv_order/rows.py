@@ -1,5 +1,6 @@
 # rows.py
 
+import os
 import math
 import logging
 
@@ -10,7 +11,7 @@ from tui_app.table_screen import table_screen
 from tui_app.tui import get_app
 
 
-set_database_filename("inv-order.csv")
+set_database_filename("inv-order.csv", os.path.dirname(__file__))   # $INV_ORDER overrides
 
 logger = logging.getLogger('csv-inv-order.rows')
 
@@ -69,18 +70,18 @@ class Items(Row):
             if inv.item == self.item:
                 match inv.code:
                     case "count":
-                        units = inv.total_units
+                        units = inv.checked_total_units()
                         uncertainty = inv.uncertainty
                     case "purchased":  # exact count
-                        units += inv.total_units
+                        units += inv.checked_total_units()
                     case "used":       # may be exact count
-                        units -= inv.total_units
+                        units -= inv.checked_total_units()
                         uncertainty += inv.uncertainty
                     case "consumed":   # estimate
-                        units -= inv.total_units
+                        units -= inv.checked_total_units()
                         uncertainty += inv.uncertainty
                     case "estimate":   # includes uncertainty
-                        units = inv.total_units
+                        units = inv.checked_total_units()
                         uncertainty = inv.uncertainty
                     case _:
                         raise AssertionError(f"Item({self.item}).in_stock: unknown Inventory.code={inv.code}")
@@ -229,7 +230,21 @@ class Inventory(Row):
 
     @property
     def total_units(self):
-        return round(self.num_pkgs * self.pkg_size + self.num_units)
+        r'''None if num_pkgs is set but the item has no chosen product (so no pkg_size).'''
+        if not self.num_pkgs:
+            return round(self.num_units)
+        pkg_size = self.pkg_size
+        if pkg_size is None:
+            return None
+        return round(self.num_pkgs * pkg_size + self.num_units)
+
+    def checked_total_units(self):
+        r'''total_units, for calculations: raises ValueError (naming the row) when it can't be computed.'''
+        ans = self.total_units
+        if ans is None:
+            raise ValueError(f"Inventory({self.date:%b %d, %y}, {self.item}, {self.code}): "
+                             f"{self.num_pkgs=} but Items[{self.item!r}] has no product/pkg_size")
+        return ans
 
 class Months(Row):
     columns = (
