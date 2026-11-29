@@ -62,8 +62,9 @@ def record_purchases_in_inventory(step, app, purchase_date):
             Inventory.insert(date=purchase_date, item=order.item, code="purchased", **count_attrs)
             inv_rows_added += 1
         if order.location is not None:
-            logger.info(f"Updating Product[{order.product.item}, {order.product.supplier}, "
-                        f"{order.product.supplier_id}].location to", order.location)
+            # FIX: is order.product.location generating an error 
+            #logger.info(f"Updating Product[{order.product.item}, {order.product.supplier}, "
+            #            f"{order.product.supplier_id}].location to", order.location)
             order.product.location = order.location
         if order.price is not None:
             print(f"Updating Product[{order.product.item}, {order.product.supplier}, "
