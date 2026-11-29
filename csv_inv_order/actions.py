@@ -155,77 +155,77 @@ Step(304, Task3, lp_POs(copies=3), 303,
      can_rerun=True, can_rerun_after_commit=True, commits_task=True)
 
 
-# print forms
+# after member meeting
 Task4 = Task(4, 3)
 
-# member sign in
-Step(401, Task4, print_form('member_sign_in', copies=2), can_rerun=True, can_rerun_after_commit=True)
-
-# advance ticket sales
-Step(402, Task4, print_form('adv_ticket_sales'), can_rerun=True, can_rerun_after_commit=True)
-
-# inv check list
-Step(403, Task4, print_form('inv_check_list'), can_rerun=True, can_rerun_after_commit=True)
-
-
-# after member meeting
-Task5 = Task(5, 3)
-
 # set meeting attendance
-Step(501, Task5, set_meeting_attendance, 1, can_rerun=True, can_rerun_after_commit=True)
+Step(401, Task4, set_meeting_attendance, 1, can_rerun=True, can_rerun_after_commit=True)
 
 # edit purchases/locations/prices
-Step(502, Task5, table('Orders'), 303, can_rerun=True)
+Step(402, Task4, table('Orders'), 303, can_rerun=True)
 
 # import purchases/locations/prices
-Step(503, Task5, record_purchases, 502, commits_task=True)
+Step(403, Task4, record_purchases, 402, commits_task=True)
 
 
 # after breakfast
-Task6 = Task(6, 1)
+Task5 = Task(5, 1)
 
 # set breakfast stats
-Step(601, Task6, set_bf_stats, 1, can_rerun=True)
+Step(501, Task5, set_bf_stats, 1, can_rerun=True)
 
 # calc consumed
-Step(602, Task6, calc_consumed, 601, disable_prereqs=True)
+Step(502, Task5, calc_consumed, 501, disable_prereqs=True)
 
 # calc estimates
-Step(603, Task6, calc_estimates, 205, 503, 602, commits_task=True)
+Step(503, Task5, calc_estimates, 205, 403, 502, commits_task=True)
 
 
 # view/edit tables
-Task7 = Task(7, column_break=True)
+Task6 = Task(6, column_break=True)
 
 # Items
-Step(701, Task7, table("Items", mark_run=False), can_rerun=True)
+Step(601, Task6, table("Items", mark_run=False), can_rerun=True)
 
 # Prod0ucts
-Step(702, Task7, table("Products", mark_run=False), can_rerun=True)
+Step(602, Task6, table("Products", mark_run=False), can_rerun=True)
 
 # Inventory
-Step(703, Task7, table("Inventory", mark_run=False), can_rerun=True)
+Step(603, Task6, table("Inventory", mark_run=False), can_rerun=True)
 
 # Months
-Step(704, Task7, table("Months", mark_run=False), can_rerun=True)
+Step(604, Task6, table("Months", mark_run=False), can_rerun=True)
 
 # Inv_checklist
-Step(705, Task7, table("Inv_checklist", mark_run=False), can_rerun=True)
+Step(605, Task6, table("Inv_checklist", mark_run=False), can_rerun=True)
 
 # Orders
-Step(706, Task7, table("Orders", mark_run=False), can_rerun=True)
+Step(606, Task6, table("Orders", mark_run=False), can_rerun=True)
 
 # Order_stats
-Step(707, Task7, table("Order_stats", mark_run=False), can_rerun=True)
+Step(607, Task6, table("Order_stats", mark_run=False), can_rerun=True)
 
 # Month_stats
-Step(708, Task7, table("Month_stats", mark_run=False), can_rerun=True)
+Step(608, Task6, table("Month_stats", mark_run=False), can_rerun=True)
 
 # Steps
-Step(709, Task7, table("Steps", mark_run=False), can_rerun=True)
+Step(609, Task6, table("Steps", mark_run=False), can_rerun=True)
 
 # Notify
-Step(710, Task7, table("Notify", mark_run=False), can_rerun=True)
+Step(610, Task6, table("Notify", mark_run=False), can_rerun=True)
+
+
+# print forms
+Task7 = Task(7)
+
+# member sign in
+Step(701, Task7, print_form('member_sign_in', copies=2), can_rerun=True, can_rerun_after_commit=True)
+
+# advance ticket sales
+Step(702, Task7, print_form('adv_ticket_sales'), can_rerun=True, can_rerun_after_commit=True)
+
+# inv check list
+Step(703, Task7, print_form('inv_check_list'), can_rerun=True, can_rerun_after_commit=True)
 
 
 # other

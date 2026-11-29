@@ -779,10 +779,10 @@ Steps
   1|1     |Create Month                       |run      |06:00PM, Nov 23, 26
   2|2     |Do Inventory                       |committed|                   
   3|3     |Create P.O.s                       |not-run  |                   
-  4|4     |Print Forms                        |not-run  |                   
-  5|5     |After Member Meeting               |not-run  |                   
-  6|6     |After Breakfast                    |not-run  |                   
-  7|7     |View/Edit Tables                   |not-run  |                   
+  4|4     |After Member Meeting               |not-run  |                   
+  5|5     |After Breakfast                    |not-run  |                   
+  6|6     |View/Edit Tables                   |not-run  |                   
+  7|7     |Print Forms                        |not-run  |                   
   8|8     |Other                              |not-run  |                   
   9|9     |Special Events                     |not-run  |                   
 201|2.A   |Set Fudge Factors & table_size     |committed|06:01PM, Nov 23, 26
@@ -794,25 +794,25 @@ Steps
 302|3.B   |Adjust Orders as needed            |run      |08:28AM, Nov 24, 26
 303|3.C   |Create P.O.s                       |run      |08:30AM, Nov 24, 26
 304|3.D   |Print 3 copies of P.O.s            |not-run  |04:50PM, Oct 26, 26
-401|4.A   |Member Sign In(2)                  |not-run  |                   
-402|4.B   |Advance Ticket Sales               |not-run  |                   
-403|4.C   |Inv Check List                     |run      |08:28AM, Nov 24, 26
-501|5.A   |Set Meeting Attendance             |not-run  |05:34PM, Nov 23, 26
-502|5.B   |Update Orders locations/prices     |not-run  |05:34PM, Nov 23, 26
-503|5.C   |Import locations/prices            |not-run  |05:55PM, Nov 23, 26
-601|6.A   |Set Breakfast Stats                |not-run  |05:59PM, Nov 23, 26
-602|6.B   |Calc Consumed                      |not-run  |05:59PM, Nov 23, 26
-603|6.C   |Calc Estimates                     |not-run  |                   
-701|7.A   |Items                              |not-run  |                   
-702|7.B   |Products                           |not-run  |                   
-703|7.C   |Inventory                          |not-run  |                   
-704|7.D   |Months                             |not-run  |                   
-705|7.E   |Inv_checklist                      |not-run  |                   
-706|7.F   |Orders                             |not-run  |                   
-707|7.G   |Order_stats                        |not-run  |                   
-708|7.H   |Month_stats                        |not-run  |                   
-709|7.I   |Steps                              |not-run  |                   
-710|7.J   |Notify                             |not-run  |                   
+401|4.A   |Set Meeting Attendance             |not-run  |05:34PM, Nov 23, 26
+402|4.B   |Update Orders locations/prices     |not-run  |05:34PM, Nov 23, 26
+403|4.C   |Import locations/prices            |not-run  |05:55PM, Nov 23, 26
+501|5.A   |Set Breakfast Stats                |not-run  |05:59PM, Nov 23, 26
+502|5.B   |Calc Consumed                      |not-run  |05:59PM, Nov 23, 26
+503|5.C   |Calc Estimates                     |not-run  |                   
+601|6.A   |Items                              |not-run  |                   
+602|6.B   |Products                           |not-run  |                   
+603|6.C   |Inventory                          |not-run  |                   
+604|6.D   |Months                             |not-run  |                   
+605|6.E   |Inv_checklist                      |not-run  |                   
+606|6.F   |Orders                             |not-run  |                   
+607|6.G   |Order_stats                        |not-run  |                   
+608|6.H   |Month_stats                        |not-run  |                   
+609|6.I   |Steps                              |not-run  |                   
+610|6.J   |Notify                             |not-run  |                   
+701|7.A   |Member Sign In(2)                  |not-run  |                   
+702|7.B   |Advance Ticket Sales               |not-run  |                   
+703|7.C   |Inv Check List                     |run      |08:28AM, Nov 24, 26
 801|8.A   |Save Database                      |rerun    |08:31AM, Nov 24, 26
 802|8.B   |Est cost per meal                  |not-run  |                   
 803|8.C   |git commit/push                    |not-run  |                   
@@ -830,10 +830,10 @@ step|date|last_sent |email_addrs                                                
 3.D |E-2 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: Purchase Order not done!      |2 days to Executive Board Meeting                  
 3.D |E-4 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |Second Purchase Order Reminder!        |4 days to Executive Board Meeting                  
 3.D |E-6 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |Purchase Order Reminder                |6 days to Executive Board Meeting                  
-5   |M+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 5 (After Member Meeting)             
-5   |M+5 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 5 (After Member Meeting)             
-5   |M+7 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Member Meeting not done!|Includes Set Meeting Attendance and updating orders
-~1  |B+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 6 (After Breakfast)                  
-~1  |B+5 |Nov 19, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 6 (After Breakfast)                  
+4   |M+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
+4   |M+5 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
+4   |M+7 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Member Meeting not done!|Includes Set Meeting Attendance and updating orders
+~1  |B+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 5 (After Breakfast)                  
+~1  |B+5 |Nov 19, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 5 (After Breakfast)                  
 ~1  |B+7 |Nov 21, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Breakfast not done!     |Includes Set Breakfast Stats and final calculations
 
