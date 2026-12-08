@@ -19,7 +19,7 @@ month|year|served_fudge|consumed_fudge|table_size|PO_index|num_at_meeting|staff_
     3|2026|        1.35|           0.9|         8|        |            15|                13|             64
     4|2026|        1.25|           0.9|         8|        |             9|                 8|             36
    11|2026|        1.35|           0.9|         8|       1|            12|                12|             65
-   12|2026|        1.35|           0.9|         8|       1|              |                  |               
+   12|2026|        1.35|           0.9|         8|       2|              |                  |               
 
 Inv_checklist
 item             |num_pkgs|num_units
@@ -35,14 +35,15 @@ Syrup, reg       |    24.0|
 Syrup, sugar free|    24.0|         
 
 Orders
-item          |qty|supplier|supplier_id|purchased_pkgs|purchased_units|location|price
-Bacon         |  1|        |           |              |               |        |     
-Butter        |  1|        |           |              |               |        |     
-Coffee Creamer|  1|        |           |              |               |        |     
-Eggs          |  7|        |           |              |               |        |     
-Milk          |  1|        |           |              |               |        |     
-Orange Juice  |  4|        |           |              |               |        |     
-Sausage       |  2|        |           |              |               |        |     
+item            |qty|supplier|supplier_id|purchased_pkgs|purchased_units|location|price
+Bacon           |  1|        |           |              |               |        |     
+Butter          |  1|        |           |              |               |        |     
+Coffee Creamer  |  1|        |           |              |               |        |     
+Eggs            |  7|        |           |              |               |        |     
+Milk            |  1|        |           |              |               |        |     
+Orange Juice    |  4|        |           |              |               |        |     
+Sausage         |  2|        |           |              |               |        |     
+To-Go Containers|  1|        |           |              |               |        |     
 
 Items
 item                |unit         |perishable|supplier|supplier_id|num_per_meal|num_per_table|num_per_serving
@@ -717,16 +718,16 @@ Nov 23, 26|estimate |Syrup, reg          |     0.0|     20.0|        103
 Nov 23, 26|estimate |Syrup, sugar free   |     0.0|    116.0|        103
 Nov 23, 26|estimate |Tea                 |     0.0|     25.0|         11
 Nov 23, 26|estimate |To-Go Containers    |     0.0|    110.0|         10
-Nov 24, 26|count    |Bacon               |     1.0|        0|          0
-Nov 24, 26|count    |Butter              |     0.5|        0|          0
-Nov 24, 26|count    |Coffee cups, 8 oz   |     0.5|        0|          0
-Nov 24, 26|count    |Eggs                |     1.0|        0|          0
-Nov 24, 26|count    |Orange Juice        |       0|        0|          0
-Nov 24, 26|count    |Pancake Mix         |     2.0|        0|          0
-Nov 24, 26|count    |Raffle Tickets      |     1.0|        0|          0
-Nov 24, 26|count    |Sausage             |     1.0|        0|          0
-Nov 24, 26|count    |Syrup, reg          |    24.0|        0|          0
-Nov 24, 26|count    |Syrup, sugar free   |    24.0|        0|          0
+Nov 24, 26|count    |Bacon               |     1.0|      0.0|          0
+Nov 24, 26|count    |Butter              |     0.5|      0.0|          0
+Nov 24, 26|count    |Coffee cups, 8 oz   |     0.5|      0.0|          0
+Nov 24, 26|count    |Eggs                |     1.0|      0.0|          0
+Nov 24, 26|count    |Orange Juice        |     0.0|      0.0|          0
+Nov 24, 26|count    |Pancake Mix         |     2.0|      0.0|          0
+Nov 24, 26|count    |Raffle Tickets      |     1.0|      0.0|          0
+Nov 24, 26|count    |Sausage             |     1.0|      0.0|          0
+Nov 24, 26|count    |Syrup, reg          |    24.0|      0.0|          0
+Nov 24, 26|count    |Syrup, sugar free   |    24.0|      0.0|          0
 
 Month_stats
 month|next_month|avg_served1|avg_served2|served_fudge|meals_planned1|meals_planned2|num_tables1|num_tables2|table_size|consumed_fudge
@@ -778,7 +779,7 @@ Steps
  id|number|name                               |state    |last_run           
   1|1     |Create Month                       |run      |06:00PM, Nov 23, 26
   2|2     |Do Inventory                       |committed|                   
-  3|3     |Create P.O.s                       |not-run  |                   
+  3|3     |Create P.O.s                       |committed|                   
   4|4     |After Member Meeting               |not-run  |                   
   5|5     |After Breakfast                    |not-run  |                   
   6|6     |View/Edit Tables                   |not-run  |                   
@@ -790,10 +791,10 @@ Steps
 203|2.C   |Print Inv_checklist                |committed|08:09AM, Nov 24, 26
 204|2.D   |Do Inventory & Update Inv_checklist|committed|08:27AM, Nov 24, 26
 205|2.E   |Import Inv_checklist               |committed|08:27AM, Nov 24, 26
-301|3.A   |Create Orders                      |rerun    |08:28AM, Nov 24, 26
-302|3.B   |Adjust Orders as needed            |run      |08:28AM, Nov 24, 26
-303|3.C   |Create P.O.s                       |run      |08:30AM, Nov 24, 26
-304|3.D   |Print 3 copies of P.O.s            |not-run  |04:50PM, Oct 26, 26
+301|3.A   |Create Orders                      |committed|08:28AM, Nov 24, 26
+302|3.B   |Adjust Orders as needed            |committed|01:48PM, Dec 08, 26
+303|3.C   |Create P.O.s                       |committed|01:50PM, Dec 08, 26
+304|3.D   |Print 3 copies of P.O.s            |committed|01:54PM, Dec 08, 26
 401|4.A   |Set Meeting Attendance             |not-run  |05:34PM, Nov 23, 26
 402|4.B   |Update Orders locations/prices     |not-run  |05:34PM, Nov 23, 26
 403|4.C   |Import locations/prices            |not-run  |05:55PM, Nov 23, 26
@@ -813,7 +814,7 @@ Steps
 701|7.A   |Member Sign In(2)                  |not-run  |                   
 702|7.B   |Advance Ticket Sales               |not-run  |                   
 703|7.C   |Inv Check List                     |run      |08:28AM, Nov 24, 26
-801|8.A   |Save Database                      |rerun    |08:31AM, Nov 24, 26
+801|8.A   |Save Database                      |rerun    |01:57PM, Dec 08, 26
 802|8.B   |Est cost per meal                  |not-run  |                   
 803|8.C   |git commit/push                    |not-run  |                   
 804|8.D   |Exit                               |not-run  |                   
@@ -830,9 +831,9 @@ step|date|last_sent |email_addrs                                                
 3.D |E-2 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: Purchase Order not done!      |2 days to Executive Board Meeting                  
 3.D |E-4 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |Second Purchase Order Reminder!        |4 days to Executive Board Meeting                  
 3.D |E-6 |Nov 24, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |Purchase Order Reminder                |6 days to Executive Board Meeting                  
-4   |M+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
-4   |M+5 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
-4   |M+7 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Member Meeting not done!|Includes Set Meeting Attendance and updating orders
+4   |M+2 |Dec 03, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
+4   |M+5 |Dec 06, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Member Meeting                   |Complete task 4 (After Member Meeting)             
+4   |M+7 |Dec 08, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Member Meeting not done!|Includes Set Meeting Attendance and updating orders
 ~1  |B+2 |Nov 17, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 5 (After Breakfast)                  
 ~1  |B+5 |Nov 19, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com                                                                   |After Breakfast                        |Complete task 5 (After Breakfast)                  
 ~1  |B+7 |Nov 21, 26|matzoman2006@yahoo.com matzomaan2006@gmail.com mdprochazka3@gmail.com dangyogi@gmail.com ernestjohnkoch@gmail.com|WARNING: After Breakfast not done!     |Includes Set Breakfast Stats and final calculations
