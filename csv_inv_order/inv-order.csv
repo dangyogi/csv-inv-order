@@ -19,31 +19,30 @@ month|year|served_fudge|consumed_fudge|table_size|PO_index|num_at_meeting|staff_
     3|2026|        1.35|           0.9|         8|        |            15|                13|             64
     4|2026|        1.25|           0.9|         8|        |             9|                 8|             36
    11|2026|        1.35|           0.9|         8|       1|            12|                12|             65
-   12|2026|        1.35|           0.9|         8|       2|              |                  |               
+   12|2026|        1.35|           0.9|         8|       2|            12|                 9|             50
+    1|2027|        1.35|           0.9|         8|       1|              |                  |               
 
 Inv_checklist
 item             |num_pkgs|num_units
-Bacon            |     1.0|         
-Butter           |     0.5|         
-Coffee cups, 8 oz|     0.5|         
-Eggs             |     1.0|         
-Orange Juice     |     0.0|         
-Pancake Mix      |     2.0|         
-Raffle Tickets   |     1.0|         
-Sausage          |     1.0|         
-Syrup, reg       |    24.0|         
-Syrup, sugar free|    24.0|         
+Coffee Creamer   |     1.0|         
+Coffee Stirrer 5"|  1000.0|         
+Eggs             |     2.0|         
+Milk             |     0.5|         
+Orange Juice     |     3.5|         
+Sausage          |     1.5|         
+Scrubbers        |    16.0|         
+Sugar            |        |     14.0
+Syrup bottle, SF |    16.0|         
+Syrup bottle, reg|    19.0|         
+Tea              |        |     14.0
 
 Orders
-item            |qty|supplier|supplier_id|purchased_pkgs|purchased_units|location|price
-Bacon           |  1|        |           |              |               |        |     
-Butter          |  1|        |           |              |               |        |     
-Coffee Creamer  |  1|        |           |              |               |        |     
-Eggs            |  7|        |           |              |               |        |     
-Milk            |  1|        |           |              |               |        |     
-Orange Juice    |  4|        |           |              |               |        |     
-Sausage         |  2|        |           |              |               |        |     
-To-Go Containers|  1|        |           |              |               |        |     
+item        |qty|supplier|supplier_id|purchased_pkgs|purchased_units|location|price
+Eggs        |  7|        |           |              |               |        |     
+Orange Juice|  1|        |           |              |               |        |     
+Sausage     |  2|        |           |              |               |        |     
+Sugar       |  1|        |           |              |               |        |     
+Tea         |  1|        |           |              |               |        |     
 
 Items
 item                |unit         |perishable|supplier|supplier_id|num_per_meal|num_per_table|num_per_serving
@@ -100,7 +99,7 @@ Bacon               |Walmart |          4|Great Value Hickory Smoked Fully Cooke
 Bacon               |Walmart |          5|HORMEL BLACK LABEL Pork Bacon, Fully Cooked, 2.52 oz Plastic Package                                                                                                                                 |         |A28      | 4.48|      10|      2.52|                                                                           
 Bacon               |Walmart |          6|Oscar Mayer Fully Cooked Original Bacon, 2.52 Oz Box                                                                                                                                                 |         |A28      | 4.48|      10|      2.52|                                                                           
 Bowls               |Sams    |          1|Hefty Supreme Heavyweight Foam Bowls (12 oz., 300 ct.)                                                                                                                                               |309203   |         |13.28|     300|          |                                                                           
-Butter              |Gordon  |          1|Butter Chips, Continental, Salted, Foil-Wrapped, Grade AA, 4.25 Lb Package                                                                                                                           |271991   |Cooler   |19.99|     200|          |                                                                           
+Butter              |Gordon  |          1|Butter Chips, Continental, Salted, Foil-Wrapped, Grade AA, 4.25 Lb Package                                                                                                                           |271991   |Cooler   |21.99|     200|          |                                                                           
 Coffee Creamer      |Sams    |          1|Land O'Lakes Mini Moo's Half and Half (192 ct.)                                                                                                                                                      |342903   |23-7     |12.88|     192|          |discontinued                                                               
 Coffee Creamer      |Sams    |          2|Nestle Coffee-mate Coffee Creamer Singles, Original 180 ct.                                                                                                                                          |990004691|F-9      |12.78|     180|          |                                                                           
 Coffee Creamer      |Sams    |          3|Nestle Coffee-Mate Coffee Creamer Liquid Creamer Singles, French Vanilla, 180 ct.                                                                                                                    |990406088|F-9      |12.58|     180|          |                                                                           
@@ -170,7 +169,7 @@ Syrup, sugar free   |Aldis   |          1|Millville Lite Pancake Syrup          
 Syrup, sugar free   |Walmart |          1|Great Value Sugar Free Syrup, 24 fl oz                                                                                                                                                               |         |A17      | 2.44|      24|          |                                                                           
 Tea                 |Sams    |          1|Lipton Tea Bags, Black Tea, 312 ct.                                                                                                                                                                  |909541   |         |12.22|     312|          |                                                                           
 Tea                 |Walmart |          1|Great Value Black Tea Bags, 8 oz, 100 Count                                                                                                                                                          |         |A8       | 2.12|     100|          |                                                                           
-To-Go Containers    |Sams    |          1|Hefty Supreme Foam Hinged Lid Container, 3-Compartment (125 ct.)                                                                                                                                     |971233   |G19-7    |16.98|     125|          |                                                                           
+To-Go Containers    |Sams    |          1|Hefty Supreme Foam Hinged Lid Container, 3-Compartment (125 ct.)                                                                                                                                     |971233   |G19-7    |21.98|     125|          |                                                                           
 
 Inventory
 date      |code     |item                |num_pkgs|num_units|uncertainty
@@ -730,56 +729,144 @@ Nov 24, 26|count    |Raffle Tickets      |     1.0|      0.0|          0
 Nov 24, 26|count    |Sausage             |     1.0|      0.0|          0
 Nov 24, 26|count    |Syrup, reg          |    24.0|      0.0|          0
 Nov 24, 26|count    |Syrup, sugar free   |    24.0|      0.0|          0
+Dec 10, 26|purchased|Bacon               |     3.0|      0.0|          0
+Dec 10, 26|purchased|Butter              |     1.0|      0.0|          0
+Dec 10, 26|purchased|Coffee Creamer      |     1.0|      0.0|          0
+Dec 10, 26|purchased|Eggs                |     8.0|      0.0|          0
+Dec 10, 26|purchased|Milk                |     1.0|      0.0|          0
+Dec 10, 26|purchased|Orange Juice        |     3.0|      0.0|          0
+Dec 10, 26|purchased|Sausage             |     2.0|      0.0|          0
+Dec 10, 26|purchased|To-Go Containers    |     1.0|      0.0|          0
+Dec 12, 26|consumed |Bacon               |     0.0|     80.0|         16
+Dec 12, 26|consumed |Butter              |     0.0|     59.0|         12
+Dec 12, 26|consumed |Coffee Creamer      |     0.0|     94.0|         19
+Dec 12, 26|consumed |Coffee Stirrer 5"   |     0.0|     94.0|         19
+Dec 12, 26|consumed |Coffee cups, 8 oz   |     0.0|     30.0|          6
+Dec 12, 26|consumed |Coffee, ground      |     0.0|     70.0|         14
+Dec 12, 26|consumed |Cutlery Packets     |     0.0|     59.0|         12
+Dec 12, 26|consumed |Eggs                |     0.0|    130.0|         26
+Dec 12, 26|consumed |Gloves              |     0.0|     10.0|          2
+Dec 12, 26|consumed |Ketchup             |     0.0|      4.0|          1
+Dec 12, 26|consumed |Milk                |     0.0|     32.0|          7
+Dec 12, 26|consumed |Nonstick Spray      |     0.0|      1.0|          1
+Dec 12, 26|consumed |OJ cups             |     0.0|     59.0|         12
+Dec 12, 26|consumed |Orange Juice        |     0.0|    266.0|         54
+Dec 12, 26|consumed |Pancake Mix         |     0.0|     99.0|         20
+Dec 12, 26|consumed |Paper Towels        |     0.0|      1.0|          1
+Dec 12, 26|consumed |Place Mats          |     0.0|     59.0|         12
+Dec 12, 26|consumed |Raffle Tickets      |     0.0|    401.0|         81
+Dec 12, 26|consumed |Sausage             |     0.0|     84.0|         17
+Dec 12, 26|consumed |Scrubbers           |     0.0|      1.0|          1
+Dec 12, 26|consumed |Serving Plates      |     0.0|     59.0|         12
+Dec 12, 26|consumed |Splenda             |     0.0|     19.0|          4
+Dec 12, 26|consumed |Sugar               |     0.0|     19.0|          4
+Dec 12, 26|consumed |Sweet'N Low         |     0.0|     19.0|          4
+Dec 12, 26|consumed |Syrup bottle, SF    |     0.0|      4.0|          1
+Dec 12, 26|consumed |Syrup bottle, reg   |     0.0|      4.0|          1
+Dec 12, 26|consumed |Syrup, reg          |     0.0|     99.0|         20
+Dec 12, 26|consumed |Syrup, sugar free   |     0.0|     99.0|         20
+Dec 12, 26|consumed |Tea                 |     0.0|      6.0|          2
+Dec 12, 26|consumed |To-Go Containers    |     0.0|      5.0|          1
+Dec 28, 26|estimate |Aprons              |     0.0|      0.0|          0
+Dec 28, 26|estimate |Bacon               |     0.0|    160.0|         16
+Dec 28, 26|estimate |Bowls               |     0.0|    150.0|          0
+Dec 28, 26|estimate |Butter              |     0.0|    241.0|         12
+Dec 28, 26|estimate |Coffee Creamer      |     0.0|    143.0|         44
+Dec 28, 26|estimate |Coffee Stirrer 5"   |     0.0|     90.0|         83
+Dec 28, 26|estimate |Coffee Stirrer 7"   |     0.0|      0.0|          0
+Dec 28, 26|estimate |Coffee cups, 10 oz  |     0.0|      0.0|          0
+Dec 28, 26|estimate |Coffee cups, 12 oz  |     0.0|      0.0|          0
+Dec 28, 26|estimate |Coffee cups, 8 oz   |     0.0|    220.0|          6
+Dec 28, 26|estimate |Coffee, ground      |     0.0|    220.0|         28
+Dec 28, 26|estimate |Cutlery Packets     |     0.0|    196.0|         28
+Dec 28, 26|estimate |Eggs                |     0.0|     86.0|         26
+Dec 28, 26|estimate |Gloves              |     0.0|    620.0|         13
+Dec 28, 26|estimate |Grill Cleaning Brick|     0.0|      2.0|          0
+Dec 28, 26|estimate |Ketchup             |     0.0|     34.0|          2
+Dec 28, 26|estimate |Milk                |     0.0|     32.0|         21
+Dec 28, 26|estimate |Nonstick Spray      |     0.0|     12.0|          6
+Dec 28, 26|estimate |OJ cups             |     0.0|    310.0|         37
+Dec 28, 26|estimate |Orange Juice        |     0.0|     46.0|         54
+Dec 28, 26|estimate |Pancake Mix         |     0.0|     55.0|         20
+Dec 28, 26|estimate |Paper Towels        |     0.0|      4.0|          2
+Dec 28, 26|estimate |Place Mats          |     0.0|    799.0|         98
+Dec 28, 26|estimate |Raffle Tickets      |     0.0|   1599.0|         81
+Dec 28, 26|estimate |Rubber Bands        |     0.0|      0.0|          0
+Dec 28, 26|estimate |Sausage             |     0.0|     66.0|         17
+Dec 28, 26|estimate |Scrubbers           |     0.0|      2.0|          2
+Dec 28, 26|estimate |Serving Plates      |     0.0|    144.0|         28
+Dec 28, 26|estimate |Small Plates        |     0.0|      0.0|          0
+Dec 28, 26|estimate |Splenda             |     0.0|   1236.0|         31
+Dec 28, 26|estimate |Sugar               |     0.0|   1716.0|         17
+Dec 28, 26|estimate |Sweet'N Low         |     0.0|   1436.0|         31
+Dec 28, 26|estimate |Syrup bottle, SF    |     0.0|     10.0|          2
+Dec 28, 26|estimate |Syrup bottle, reg   |     0.0|      6.0|          2
+Dec 28, 26|estimate |Syrup, reg          |     0.0|    477.0|         20
+Dec 28, 26|estimate |Syrup, sugar free   |     0.0|    477.0|         20
+Dec 28, 26|estimate |Tea                 |     0.0|     19.0|         13
+Dec 28, 26|estimate |To-Go Containers    |     0.0|    230.0|         11
+Dec 28, 26|count    |Coffee Creamer      |     1.0|        0|          0
+Dec 28, 26|count    |Coffee Stirrer 5"   |  1000.0|        0|          0
+Dec 28, 26|count    |Eggs                |     2.0|        0|          0
+Dec 28, 26|count    |Milk                |     0.5|        0|          0
+Dec 28, 26|count    |Orange Juice        |     3.5|        0|          0
+Dec 28, 26|count    |Sausage             |     1.5|        0|          0
+Dec 28, 26|count    |Scrubbers           |    16.0|        0|          0
+Dec 28, 26|count    |Sugar               |       0|     14.0|          0
+Dec 28, 26|count    |Syrup bottle, SF    |    16.0|        0|          0
+Dec 28, 26|count    |Syrup bottle, reg   |    19.0|        0|          0
+Dec 28, 26|count    |Tea                 |       0|     14.0|          0
 
 Month_stats
 month|next_month|avg_served1|avg_served2|served_fudge|meals_planned1|meals_planned2|num_tables1|num_tables2|table_size|consumed_fudge
+    1|         2|         72|         90|        1.35|            92|           127|         10|         15|         8|           0.9
    11|        12|         65|         60|        1.35|            82|            79|          9|          9|         8|           0.9
    12|         1|         60|         72|        1.35|            79|            92|          9|         10|         8|           0.9
 
 Order_stats
 item                |unit         |pkg_size|perishable|inv_units|uncertainty|min_needed1|min1|max1|consumed1|min_next|min_needed2|min2|max2|order|chk_inventory
 Aprons              |ea           |       2|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
-Bacon               |slice        |      72|      True|       72|          0|        107|   1|   1|         |        |           |    |    |    1|        False
-Bowls               |ea           |     300|     False|      150|          0|         27|    |    |         |        |           |    |    |    0|        False
-Butter              |chip         |     200|     False|      100|          0|        108|   1|   1|       54|     120|        174|   1|   1|    1|        False
-Coffee Creamer      |ea           |     180|     False|       57|         25|         90|   1|   1|       86|     100|        186|   1|   1|    1|        False
-Coffee Stirrer 5"   |ea           |    1000|     False|      184|         64|         90|    |    |         |        |           |    |    |    0|        False
+Bacon               |slice        |      60|      True|      160|         16|        125|    |    |         |        |           |    |    |    0|        False
+Bowls               |ea           |     300|     False|      150|          0|         30|    |    |         |        |           |    |    |    0|        False
+Butter              |chip         |     200|     False|      241|         12|        120|    |    |         |        |           |    |    |    0|        False
+Coffee Creamer      |ea           |     180|     False|      180|          0|        100|    |    |         |        |           |    |    |    0|        False
+Coffee Stirrer 5"   |ea           |    1000|     False|  1000000|          0|        100|    |    |         |        |           |    |    |    0|        False
 Coffee Stirrer 7"   |ea           |    1000|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
 Coffee cups, 10 oz  |ea           |     500|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
 Coffee cups, 12 oz  |ea           |    1000|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
-Coffee cups, 8 oz   |ea           |     500|     False|      250|          0|         90|    |    |         |        |           |    |    |    0|        False
-Coffee, ground      |cup of coffee|     360|     False|      290|         14|         70|    |    |         |        |           |    |    |    0|        False
-Cutlery Packets     |ea           |     200|     False|      255|         16|         90|    |    |         |        |           |    |    |    0|        False
-Eggs                |ea           |      24|      True|       24|          0|        174|   7|   7|         |        |           |    |    |    7|        False
-Gloves              |pair         |     120|     False|      630|         11|         10|    |    |         |        |           |    |    |    0|        False
+Coffee cups, 8 oz   |ea           |     500|     False|      220|          6|        100|    |    |         |        |           |    |    |    0|        False
+Coffee, ground      |cup of coffee|     360|     False|      220|         28|         70|    |    |         |        |           |    |    |    0|        False
+Cutlery Packets     |ea           |     200|     False|      196|         28|        100|    |    |         |        |           |    |    |    0|        False
+Eggs                |ea           |      24|      True|       48|          0|        202|   7|   7|         |        |           |    |    |    7|        False
+Gloves              |pair         |     120|     False|      620|         13|         10|    |    |         |        |           |    |    |    0|        False
 Grill Cleaning Brick|ea           |       4|     False|        2|          0|          0|    |    |         |        |           |    |    |    0|        False
-Ketchup             |oz           |      14|     False|       38|          1|          4|    |    |         |        |           |    |    |    0|        False
-Milk                |oz           |      64|      True|        0|         14|         32|   1|   1|         |        |           |    |    |    1|        False
-Nonstick Spray      |can          |       2|     False|       13|          5|          1|    |    |         |        |           |    |    |    0|        False
-OJ cups             |ea           |     450|     False|      369|         25|         90|    |    |         |        |           |    |    |    0|        False
-Orange Juice        |oz           |     104|      True|        0|          0|        356|   4|   4|         |        |           |    |    |    4|        False
-Pancake Mix         |3x4"         |      77|     False|      154|          0|        132|    |    |         |        |           |    |    |    0|        False
-Paper Towels        |roll         |       6|     False|        5|          1|          1|    |    |         |        |           |    |    |    0|        False
-Place Mats          |ea           |    1000|     False|      858|         86|         90|    |    |         |        |           |    |    |    0|        False
-Raffle Tickets      |ea           |    2000|     False|     2000|          0|        537|    |    |         |        |           |    |    |    0|        False
+Ketchup             |oz           |      14|     False|       34|          2|          4|    |    |         |        |           |    |    |    0|        False
+Milk                |oz           |      64|      True|       32|          0|         32|    |    |         |        |           |    |    |    0|        False
+Nonstick Spray      |can          |       2|     False|       12|          6|          1|    |    |         |        |           |    |    |    0|        False
+OJ cups             |ea           |     450|     False|      310|         37|        100|    |    |         |        |           |    |    |    0|        False
+Orange Juice        |oz           |     104|      True|      364|          0|        414|   1|   1|         |        |           |    |    |    1|        False
+Pancake Mix         |3x4"         |      77|     False|       55|         20|        154|   2|   2|      108|     212|        320|   4|   4|    4|        False
+Paper Towels        |roll         |       6|     False|        4|          2|          1|    |    |         |        |           |    |    |    0|        False
+Place Mats          |ea           |    1000|     False|      799|         98|        100|    |    |         |        |           |    |    |    0|        False
+Raffle Tickets      |ea           |    2000|     False|     1599|         81|        626|    |    |         |        |           |    |    |    0|        False
 Rubber Bands        |ea           |     350|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
-Sausage             |ea           |      50|      True|       50|          0|        112|   2|   2|         |        |           |    |    |    2|        False
-Scrubbers           |ea           |      16|     False|        3|          1|          1|    |    |         |        |           |    |    |    0|        False
-Serving Plates      |ea           |     200|     False|      203|         16|         79|    |    |         |        |           |    |    |    0|        False
+Sausage             |ea           |      50|      True|       75|          0|        131|   2|   2|         |        |           |    |    |    2|        False
+Scrubbers           |ea           |      16|     False|      256|          0|          1|    |    |         |        |           |    |    |    0|        False
+Serving Plates      |ea           |     200|     False|      144|         28|         92|    |    |         |        |           |    |    |    0|        False
 Small Plates        |ea           |     330|     False|        0|          0|          0|    |    |         |        |           |    |    |    0|        False
-Splenda             |ea           |    1000|     False|     1255|         27|         45|    |    |         |        |           |    |    |    0|        False
-Sugar               |ea           |    2000|     False|     1735|         13|         45|    |    |         |        |           |    |    |    0|        False
-Sweet'N Low         |ea           |    1500|     False|     1455|         27|         45|    |    |         |        |           |    |    |    0|        False
-Syrup bottle, SF    |bottle       |       1|     False|       14|          1|          9|    |    |         |        |           |    |    |    0|        False
-Syrup bottle, reg   |bottle       |       1|     False|       10|          1|          9|    |    |         |        |           |    |    |    0|        False
-Syrup, reg          |oz           |      24|     False|      576|          0|        132|    |    |         |        |           |    |    |    0|        False
-Syrup, sugar free   |oz           |      24|     False|      576|          0|        132|    |    |         |        |           |    |    |    0|        False
-Tea                 |bag          |     312|     False|       25|         11|          8|    |    |         |        |           |    |    |    0|        False
-To-Go Containers    |ea           |     125|     False|      110|         10|          6|    |    |         |        |           |    |    |    0|        False
+Splenda             |ea           |    1000|     False|     1236|         31|         50|    |    |         |        |           |    |    |    0|        False
+Sugar               |ea           |    2000|     False|       14|          0|         50|   1|   1|       21|      75|         96|   1|   1|    1|        False
+Sweet'N Low         |ea           |    1500|     False|     1436|         31|         50|    |    |         |        |           |    |    |    0|        False
+Syrup bottle, SF    |bottle       |       1|     False|       16|          0|         10|    |    |         |        |           |    |    |    0|        False
+Syrup bottle, reg   |bottle       |       1|     False|       19|          0|         10|    |    |         |        |           |    |    |    0|        False
+Syrup, reg          |oz           |      24|     False|      477|         20|        154|    |    |         |        |           |    |    |    0|        False
+Syrup, sugar free   |oz           |      24|     False|      477|         20|        154|    |    |         |        |           |    |    |    0|        False
+Tea                 |bag          |     312|     False|       14|          0|          9|    |    |         |        |           |    |    |    0|        False
+To-Go Containers    |ea           |     125|     False|      230|         11|          7|    |    |         |        |           |    |    |    0|        False
 
 Steps
  id|number|name                               |state    |last_run           
-  1|1     |Create Month                       |run      |06:00PM, Nov 23, 26
+  1|1     |Create Month                       |run      |12:24PM, Dec 28, 26
   2|2     |Do Inventory                       |committed|                   
   3|3     |Create P.O.s                       |committed|                   
   4|4     |After Member Meeting               |not-run  |                   
@@ -788,20 +875,20 @@ Steps
   7|7     |Print Forms                        |not-run  |                   
   8|8     |Other                              |not-run  |                   
   9|9     |Special Events                     |not-run  |                   
-201|2.A   |Set Fudge Factors & table_size     |committed|06:01PM, Nov 23, 26
-202|2.B   |Create Inv_checklist               |committed|06:01PM, Nov 23, 26
-203|2.C   |Print Inv_checklist                |committed|08:09AM, Nov 24, 26
-204|2.D   |Do Inventory & Update Inv_checklist|committed|08:27AM, Nov 24, 26
-205|2.E   |Import Inv_checklist               |committed|08:27AM, Nov 24, 26
-301|3.A   |Create Orders                      |committed|08:28AM, Nov 24, 26
-302|3.B   |Adjust Orders as needed            |committed|01:48PM, Dec 08, 26
-303|3.C   |Create P.O.s                       |committed|01:50PM, Dec 08, 26
-304|3.D   |Print 3 copies of P.O.s            |committed|01:54PM, Dec 08, 26
-401|4.A   |Set Meeting Attendance             |not-run  |05:34PM, Nov 23, 26
-402|4.B   |Update Orders locations/prices     |not-run  |05:34PM, Nov 23, 26
-403|4.C   |Import locations/prices            |not-run  |05:55PM, Nov 23, 26
-501|5.A   |Set Breakfast Stats                |not-run  |05:59PM, Nov 23, 26
-502|5.B   |Calc Consumed                      |not-run  |05:59PM, Nov 23, 26
+201|2.A   |Set Fudge Factors & table_size     |committed|12:26PM, Dec 28, 26
+202|2.B   |Create Inv_checklist               |committed|12:26PM, Dec 28, 26
+203|2.C   |Print Inv_checklist                |committed|12:27PM, Dec 28, 26
+204|2.D   |Do Inventory & Update Inv_checklist|committed|01:58PM, Dec 28, 26
+205|2.E   |Import Inv_checklist               |committed|02:01PM, Dec 28, 26
+301|3.A   |Create Orders                      |committed|02:02PM, Dec 28, 26
+302|3.B   |Adjust Orders as needed            |committed|02:02PM, Dec 28, 26
+303|3.C   |Create P.O.s                       |committed|02:05PM, Dec 28, 26
+304|3.D   |Print 3 copies of P.O.s            |committed|02:05PM, Dec 28, 26
+401|4.A   |Set Meeting Attendance             |not-run  |12:22PM, Dec 28, 26
+402|4.B   |Update Orders locations/prices     |not-run  |12:15PM, Dec 28, 26
+403|4.C   |Import locations/prices            |not-run  |12:22PM, Dec 28, 26
+501|5.A   |Set Breakfast Stats                |not-run  |12:22PM, Dec 28, 26
+502|5.B   |Calc Consumed                      |not-run  |12:23PM, Dec 28, 26
 503|5.C   |Calc Estimates                     |not-run  |                   
 601|6.A   |Items                              |not-run  |                   
 602|6.B   |Products                           |not-run  |                   
@@ -815,8 +902,8 @@ Steps
 610|6.J   |Notify                             |not-run  |                   
 701|7.A   |Member Sign In(2)                  |not-run  |                   
 702|7.B   |Advance Ticket Sales               |not-run  |                   
-703|7.C   |Inv Check List                     |run      |08:28AM, Nov 24, 26
-801|8.A   |Save Database                      |rerun    |10:40AM, Dec 28, 26
+703|7.C   |Inv Check List                     |not-run  |08:28AM, Nov 24, 26
+801|8.A   |Save Database                      |rerun    |02:07PM, Dec 28, 26
 802|8.B   |Est cost per meal                  |not-run  |                   
 803|8.C   |git commit/push                    |not-run  |                   
 804|8.D   |Exit                               |not-run  |                   
