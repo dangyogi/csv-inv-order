@@ -131,6 +131,8 @@ class Name_column(Column):
     chosen_attr_pair = 0x02
 
     def column_attr_pair(self, row):
+        if not hasattr(row, "item"):
+            return None
         if row.chosen:
             return self.chosen_attr_pair
         return None
